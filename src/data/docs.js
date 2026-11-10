@@ -30,6 +30,9 @@
 //   tools        short tool names, shown as tags
 //   sourceLink   the repository
 //
+// For a full case-study page at /docs/<id>, add src/case-studies/<id>.mdx
+// (see maritime.mdx and structure.js). The project's card then links to it.
+//
 // Every number here comes from the project's own files: keep them in sync
 // when a project changes.
 export const docsProjects = [

@@ -1,0 +1,248 @@
+/* A case study page (src/pages/CaseStudy.jsx) */
+.csPage {
+  padding-top: 40px;
+}
+
+.csPage__back {
+  font-size: 14px;
+  color: var(--text-3);
+  transition: color 0.15s ease;
+}
+
+.csPage__back:hover {
+  color: var(--accent);
+}
+
+/* ─── Header ───────────────────────────────────────────────── */
+.csPage__header {
+  margin-top: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.csPage__kind {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.csPage h1 {
+  margin-top: 10px;
+  max-width: 20ch;
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.csPage__summary {
+  margin-top: 16px;
+  max-width: 62ch;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.csPage__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 18px 32px;
+  margin-top: 32px;
+}
+
+.csPage__facts dt {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.csPage__facts dd {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.csPage__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.csPage__toc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+  margin-top: 32px;
+}
+
+.csPage__tocLabel {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.csPage__toc ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  list-style: none;
+}
+
+.csPage__toc a {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.csPage__toc a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ─── Body: prose at a readable width, figures and tables full width ─ */
+.csPage__body > * {
+  max-width: 70ch;
+}
+
+.csPage__body > .csFigure,
+.csPage__body > .csTable {
+  max-width: none;
+}
+
+.csPage__body h2 {
+  margin-top: 56px;
+  scroll-margin-top: 24px;
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.csPage__body h3 {
+  margin-top: 32px;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Prose rules apply to the MDX's own paragraphs and lists (direct children),
+   not to components inside it such as <Screenshots /> and <Deliverables /> */
+.csPage__body > p,
+.csPage__body > ul > li,
+.csPage__body > ol > li {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+.csPage__body > p {
+  margin-top: 16px;
+}
+
+.csPage__body > ul,
+.csPage__body > ol {
+  margin-top: 16px;
+  padding-left: 22px;
+}
+
+.csPage__body > ul > li + li,
+.csPage__body > ol > li + li {
+  margin-top: 8px;
+}
+
+.csPage__body strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.csPage__body > p a,
+.csPage__body > ul a,
+.csPage__body > ol a,
+.csTable a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.csPage__body code {
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  color: var(--text);
+}
+
+.csFigure {
+  margin: 32px 0;
+}
+
+.csFigure .caseStudy__deliverables {
+  margin-top: 0;
+}
+
+/* Tables scroll sideways on small screens instead of widening the page */
+.csTable {
+  overflow-x: auto;
+  margin-top: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* A minimum width, so on phones the table scrolls instead of squeezing */
+.csTable table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.csTable th,
+.csTable td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  color: var(--text-2);
+}
+
+.csTable th {
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.csTable tr:last-child td {
+  border-bottom: none;
+}
+
+/* ─── Footer ───────────────────────────────────────────────── */
+.csPage__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 15px;
+}
+
+@media (min-width: 650px) {
+  .csPage {
+    padding-top: 56px;
+  }
+
+  .csPage h1 {
+    font-size: 50px;
+  }
+}

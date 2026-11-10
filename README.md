@@ -23,7 +23,8 @@ Netlify runs `npm run build` and publishes `build/client` (see `netlify.toml`).
 | `src/root.jsx` | The HTML document, theme handling, header and footer around every page |
 | `src/pages/` | One file per page. Each exports `meta` for its title and link preview |
 | `src/data/articles.json` | Every article. The home page shows the five newest; `"featured": true` marks the three at the top of the Articles page |
-| `src/data/docs.js` | The documentation case studies, with notes on each field |
+| `src/data/docs.js` | The documentation projects, with notes on each field |
+| `src/case-studies/` | Case-study pages, one `.mdx` file per project, and the structure they must follow |
 | `src/data/projects.js` | The software projects |
 | `public/assets/` | Images, including article covers and case-study screenshots |
 
@@ -34,6 +35,18 @@ python3 scripts/add-article.py URL --tags "react, firebase" --language javascrip
 ```
 
 It reads the title, summary, date and cover image from the page, saves the cover in `public/assets/articles/`, and adds the entry to `src/data/articles.json`. Add `--dry-run` to see the entry without changing anything. It warns if the byline isn't yours, and asks for `--summary` or `--date` when the page doesn't give them.
+
+## Add a case study
+
+A documentation project can have a full case-study page at `/docs/<id>`, where `<id>` is the project's `id` in `src/data/docs.js`.
+
+1. Create `src/case-studies/<id>.mdx`. Copy `maritime.mdx` as a starting point.
+2. Fill in the front matter: `title`, `summary`, `role`, `dates`, `audience`, `docTypes` and `tools`.
+3. Write the five sections, as `##` headings in this order: The problem, How I worked, What I wrote, Results, What's next. Use `###` inside them.
+4. Use `<Screenshots />` for the project's screenshots (with Before/After, if it has them) and `<Deliverables />` for its doc links.
+5. Restart `npm run dev`, so the project's card picks up its "Read the case study" link.
+
+The build checks every case study against `src/case-studies/structure.js`, and stops with a message listing anything missing or out of order.
 
 ## Settings
 

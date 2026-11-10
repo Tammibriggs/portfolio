@@ -1,0 +1,104 @@
+---
+title: Maritime API reference
+summary: An unofficial OpenAPI reference for 18 operations of the Maritime REST API, built from live testing that found four places where Maritime's own docs are wrong or misleading.
+role: Direction, review and manual testing, working with AI tools
+dates: September–October 2026
+audience: Developers building on the Maritime REST API
+docTypes: [API reference, Quickstart, Gap analysis, Test log]
+tools: [OpenAPI 3.0.3, Scalar, Redocly CLI, Postman, Python, openapi-core, Gemini, Claude Code]
+---
+
+{/*
+  DRAFT. Written from GAP_ANALYSIS.md, TESTING.md and BUILD_PROCESS.md in the
+  Maritime project; every number below comes from those files. Rewrite it in
+  your own voice before you publish it, and delete this comment.
+*/}
+
+## The problem
+
+Maritime lets developers create AI agents and work with them through a REST API. In early October 2026, it documented that API on one hand-written page, which listed 55 operations with prose descriptions, a few request bodies, five example responses and two **Run it** buttons. There was also an official OpenAPI spec, generated from Maritime's code, but the docs page never linked to it. The only link to it was in the site's `llms.txt` file.
+
+The project covers 18 operations that form one workflow: pick a template, create an agent, chat with it, run commands in it, work with its files, and trigger it by webhook. For those 18, the gap analysis counts each gap in the docs page, in the official spec, and in both. The **Both** column matters most: it's what a developer who reads everything Maritime publishes still can't find.
+
+| Gap | Out of | Docs page | Official spec | Both |
+|---|---|---|---|---|
+| No response example | 18 operations | 11 | 18 | 11 |
+| No request example | 18 operations | 10 | 18 | 10 |
+| No error documented beyond a generic `422` | 18 operations | 15 | 16 | 15 |
+| No operation description | 18 operations | 2 | 7 | 2 |
+| Response shape not documented | 17 that return a body | 10 | 13 | 6 |
+| Request body structure not given | 8 that take a body | 2 | 5 | 2 |
+
+The fields are documented even less. Creating or getting an agent returns an object with 34 fields, and none is described anywhere. Of the 27 fields you can send when creating an agent, 25 aren't explained. Even creating a directory, which the gap analysis rates Low, gets a single line on the docs page: switch the screenshots under "What I wrote" to **Before** to see it.
+
+## How I worked
+
+AI tools did most of the hands-on work. Gemini ran the live tests, mostly through scripts, and AI drafted most of the spec and the quickstart. My part was choosing the project and checking the output: I reran over 100 of the tests by hand in Postman, and I reviewed the docs and corrected what was wrong.
+
+### Finding what already existed
+
+The work started from the docs page, saved as full text because tools that summarize a page can drop details. The site's `llms.txt` linked to the official spec: 228 paths, about 170 of them internal to Maritime's dashboard. It covered all 55 documented operations, but left 22 of their success responses untyped.
+
+### Choosing the scope
+
+A script compared every documented operation with the official spec. The gaps were heaviest in the core agent endpoints: chat, exec, list agents, templates and all seven file endpoints had no response schema at all. Those, plus the operations around them in the same workflow, became the 18 in scope.
+
+### Testing against the live API, safely
+
+Testing ran on separate test agents, and the account's real agent was never modified. The API key was kept in a gitignored file, so it was never committed.
+
+The test scripts called every operation on its success path and on each error that could be triggered safely. That was about 60 calls on the first pass, then 199 steps in an extended run on 4 October. 190 passed, and the 9 failures were all behaviour the spec didn't describe yet; it does now. Follow-up runs on 8 and 10 October checked edge cases such as revoked keys and keys without the right permissions. In all, the runs made more than 350 calls, and I then reran over 100 of the tests by hand in Postman to confirm the results.
+
+### Writing the spec from what the API actually does
+
+The spec was rewritten around observed behaviour, using the official schemas as a starting point and the live responses wherever the two disagreed.
+
+- Examples come from the live tests, with the webhook token redacted. The one exception is creating an agent from a container image, which was never tested; that example follows the docs.
+- Every operation has an `x-verification` block: whether it's verified or partial, the date, and notes on what was confirmed and what wasn't.
+- Six fields with no public meaning are labelled "Not described in the public docs" instead of guessed.
+- An agent's `status` lists the values observed in testing rather than a closed set, since seeing three values doesn't prove there are only three.
+
+### Checking the work
+
+- **Linting:** Redocly's linter reports the spec as valid.
+- **Replaying real responses:** a script checked saved live responses against the spec. The first replay passed, but it had left out file downloads. Extending it to all 68 captures showed that downloads return the file's own type, such as `text/csv`, which the spec didn't allow. The spec now accepts any type, and all 68 pass.
+- **Testing the test:** the validator was fed deliberately wrong responses to make sure it rejects them.
+- **Reviewing the gap analysis:** a review caught three errors in the draft. It counted six example responses where there were five. It attributed an exec field to the wrong part of the spec; correcting that lowered exec's severity from High to Medium. And it counted 15 empty response schemas where the right count was 14 of 17.
+
+## What I wrote
+
+- **API reference:** the OpenAPI spec, rendered with Scalar. It covers the 18 operations in workflow order, with shared error responses, both of the API's error formats, and real examples.
+- **Quickstart:** from an empty environment to a working AI agent in three steps.
+- **Gap analysis:** the counts above, six categories of gap, a High, Medium or Low rating for each operation, what's still unverified, and eight recommendations for Maritime.
+- **Test log and re-runnable tests:** every live test, grouped by endpoint, with 200 test steps stored as data, a runner that deletes its test agents afterwards, and a check that compares Maritime's live docs and spec with a saved copy.
+
+<Screenshots />
+
+<Deliverables />
+
+## Results
+
+The finished spec passes the linter and matches all 335 responses replayed from the first four test runs.
+
+Testing found four places where Maritime's docs are wrong or misleading:
+
+- **A missing API key:** the Limits page says the API returns `401`. It returns `403 Not authenticated`. Invalid, revoked and expired keys do return `401`.
+- **Webhook tokens:** the docs say calls *without* a token still work for now. Calls with a *wrong* token are accepted too.
+- **The docs' own file examples:** the docs say `/data` is the volume root for most templates and not to hardcode it, but their own list, upload and delete examples use it. On ZeroClaw agents, whose root is `/zeroclaw-data`, those examples return `400`. Hermes agents use `/opt/data`, so the examples point outside their volume too.
+- **The wake limit:** the Limits page says waking an agent past the Free plan's limit returns `429` with a retry hint. In testing, neither request did: a file request woke a second agent anyway, and a chat request returned `200` with a message about the limit while the agent stayed asleep.
+
+It also found behaviour that no source mentions, which the spec now documents:
+
+- Creating an agent with a misspelt template ID returns `201`, creates an agent with nothing to run, and uses up one of the plan's seats.
+- Empty files can't be downloaded: the API returns `404`.
+- A path conflict on write or mkdir returns `500`, not a client error.
+- At the time of testing, exec timeouts above 120 seconds were clamped to 120 rather than rejected, and long output kept its last 256 KiB, not its first.
+
+Of the 18 operations, the gap analysis rates 4 High, where following the existing docs leads to wrong behaviour or an unusable response, 11 Medium and 3 Low.
+
+## What's next
+
+- **Maritime's new exec features:** after testing, Maritime rewrote its exec docs. New agents can run commands in the background, return an execution ID, and keep stdout and stderr separate. The drift check caught the change; the reference doesn't cover it yet.
+- **What's still unverified:** the 100 MB file limit, the webhook response once Maritime enforces tokens, agent error states, creating agents from a GitHub repository or container image, and whether `conversation_id` keeps context on frameworks other than ZeroClaw. Each is labelled in the spec's verification notes.
+- **Keeping it current:** a free check compares Maritime's live docs and spec with the saved copy, and the full live test run takes about 10 minutes, so the reference can be re-checked whenever Maritime changes.
+- **More of the API:** end users, usage, billing, Computers and agent lifecycle endpoints were out of scope.

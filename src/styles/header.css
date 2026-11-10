@@ -1,4 +1,6 @@
-header {
+/* The site header (Header.jsx). Scoped to .siteHeader so other <header>
+   elements, such as a case study's, aren't styled like it. */
+.siteHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -15,11 +17,11 @@ header {
   color: var(--text);
 }
 
-header nav {
+.siteHeader nav {
   display: none;
 }
 
-header nav a {
+.siteHeader nav a {
   padding: 6px 2px;
   font-size: 15px;
   font-weight: 500;
@@ -27,7 +29,7 @@ header nav a {
   transition: color 0.15s ease;
 }
 
-header nav a:hover {
+.siteHeader nav a:hover {
   color: var(--text);
 }
 
@@ -94,7 +96,7 @@ header nav a:hover {
 }
 
 @media (min-width: 550px) {
-  header nav {
+  .siteHeader nav {
     display: flex;
     gap: 28px;
   }

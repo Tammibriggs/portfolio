@@ -42,7 +42,7 @@ function Header() {
 
   return (
     <>
-      <header className={isNavOpen ? 'navOpened' : ''} >
+      <header className={`siteHeader ${isNavOpen ? 'navOpened' : ''}`}>
         <Link to="/" className="header__brand">TammiBriggs</Link>
         <nav>
           <NavLink to="/" end>Home</NavLink>

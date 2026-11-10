@@ -102,6 +102,11 @@
   color: var(--text-2);
 }
 
+/* "Read the case study", shown when the project has one */
+.caseStudy__more {
+  margin-top: 16px;
+}
+
 .browserFrame {
   overflow: hidden;
   border: 1px solid var(--border);
