@@ -29,6 +29,9 @@
 //   deliverables 2–4 docs to read: { type, description, link }
 //   tools        short tool names, shown as tags
 //   sourceLink   the repository
+//   badge        optional: an award, shown in gold under `kind`, with a gold
+//                border on the card (like a winning tool card)
+//   badgeLink    optional: where the award was announced
 //
 // For a full case-study page at /docs/<id>, add src/case-studies/<id>.mdx
 // (see maritime.mdx and structure.js). The project's card then links to it.
@@ -98,6 +101,9 @@ export const docsProjects = [
     featured: true,
     name: "DocScout",
     kind: "My own tool · Open source",
+    badge: "Winner · Hacktoberfest 2026 Challenge: Best Use of MongoDB Atlas",
+    badgeLink:
+      "https://dev.to/devteam/congrats-to-the-hacktoberfest-open-source-ai-challenge-week-2-side-hustle-winners-2i33",
     summary:
       "A tool that finds open-source projects whose API docs have gaps a writer can fix. I built it and wrote its docs: a command-line user guide, a skill for AI agents, and a report comparing the tool with an AI agent.",
     // Source: the DEV submission post and README
@@ -105,9 +111,11 @@ export const docsProjects = [
       "Finding an open-source project to contribute API docs to means hours of checking repos by hand. Does it have an API? Is it maintained? Are the docs really missing? Will they merge a pull request from a stranger?",
     work:
       "I wrote a user guide that covers installing, setting up, running and reading the report, with a reference table for the main settings. I also wrote an Agent Skills file so AI agents like Claude Code can follow the same method, and a three-round comparison with the method fixed before each run.",
-    // Source: docs/comparison/RESULTS.md, rounds 1 and 2
+    // Source: Tom Johnson's course, "Activity: Find an open-source project"
+    // (idratherbewriting.com/learnapidoc/docapis_find_open_source_project.html, 9 Nov 2026);
+    // docs/comparison/RESULTS.md, rounds 1 and 2
     result:
-      "Between rounds 1 and 2 of the comparison, the share of DocScout's gap claims that were right rose from 50% to 81%, and 3 of its 4 picks were worth acting on.",
+      "Tom Johnson's Documenting APIs course recommends DocScout to readers looking for a project to contribute to. In the comparison, the share of DocScout's gap claims that were right rose from 50% to 81% between rounds 1 and 2, and 3 of its 4 picks were worth acting on.",
     image: "/assets/docscout.webp",
     imageMobile: "/assets/docscout-mobile.webp",
     imageAlt:

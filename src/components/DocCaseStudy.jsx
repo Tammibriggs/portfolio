@@ -9,10 +9,22 @@ function DocCaseStudy({ project }) {
   const titleId = `${project.id}-title`;
 
   return (
-    <article className="caseStudy" id={project.id} aria-labelledby={titleId}>
+    <article
+      className={`caseStudy ${project.badge ? "caseStudy--highlight" : ""}`}
+      id={project.id}
+      aria-labelledby={titleId}
+    >
       <div className="caseStudy__top">
         <div className="caseStudy__intro">
           <span className="caseStudy__kind">{project.kind}</span>
+          {project.badge &&
+            (project.badgeLink ? (
+              <a className="caseStudy__badge" href={project.badgeLink} target="_blank" rel="noreferrer">
+                {project.badge}
+              </a>
+            ) : (
+              <span className="caseStudy__badge">{project.badge}</span>
+            ))}
           <h3 id={titleId}>{project.name}</h3>
           <p className="caseStudy__summary">{project.summary}</p>
           {hasCaseStudy(project.id) && (

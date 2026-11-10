@@ -86,6 +86,24 @@
   color: var(--text-3);
 }
 
+/* An award: the gold border and text of a winning tool card (.toolCard--highlight) */
+.caseStudy--highlight {
+  border-color: color-mix(in srgb, var(--warn) 35%, var(--border));
+}
+
+.caseStudy__badge {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--warn);
+  text-decoration: none;
+}
+
+a.caseStudy__badge:hover {
+  text-decoration: underline;
+}
+
 .caseStudy h3 {
   margin-top: 8px;
   font-family: var(--font-serif);
