@@ -25,9 +25,16 @@ const THEME_COLORS = { light: "#fbfaf8", dark: "#121417" };
 // otherwise the system setting) and sets it as the <html> id, which the colour
 // tokens in app.css key off, so dark-theme visitors never see a light flash.
 // The "js" class lets CSS hide things that only JavaScript reveals.
+// The loop removes text from <head>. On the live address, but not on deploy
+// previews, Netlify adds a line break and a comment there. React skips the
+// comment, but the line break is text it didn't render, so it would rebuild the
+// whole page and lose the theme.
 const themeScript = `(function () {
   var root = document.documentElement;
   root.classList.add("js");
+  Array.from(document.head.childNodes).forEach(function (node) {
+    if (node.nodeType === Node.TEXT_NODE) node.remove();
+  });
   try {
     var theme = localStorage.getItem("${THEME_KEY}");
     if (theme !== "light" && theme !== "dark") {
