@@ -7,7 +7,7 @@
     "dev": "react-router dev",
     "start": "react-router dev",
     "build": "react-router build",
-    "postbuild": "node -e \"require('fs').copyFileSync('build/client/404/index.html', 'build/client/404.html')\""
+    "postbuild": "node scripts/postbuild.js"
   },
   "dependencies": {
     "@hotjar/browser": "^1.0.9",

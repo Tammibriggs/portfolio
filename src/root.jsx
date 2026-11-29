@@ -40,7 +40,9 @@ const themeScript = `(function () {
 })();`;
 
 export const links = () => [
-  { rel: "icon", href: "/assets/logo.webp" },
+  // A square PNG larger than 48px, as Google asks for in search results.
+  // public/favicon.ico is the same icon, for anything that looks there instead.
+  { rel: "icon", type: "image/png", sizes: "192x192", href: "/icon.png" },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
   {

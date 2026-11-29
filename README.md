@@ -12,7 +12,7 @@ npm run dev      # development server with live reload (npm start does the same)
 npm run build    # builds the site into build/client
 ```
 
-Netlify runs `npm run build` and publishes `build/client` (see `netlify.toml`).
+Netlify runs `npm run build` and publishes `build/client` (see `netlify.toml`). After the build, `scripts/postbuild.js` renames each page's file (`blog/index.html` becomes `blog.html`), so that Netlify serves it at `/blog` instead of redirecting to `/blog/`.
 
 ## Where things live
 
@@ -27,6 +27,8 @@ Netlify runs `npm run build` and publishes `build/client` (see `netlify.toml`).
 | `src/case-studies/` | Case-study pages, one `.mdx` file per project, and the structure they must follow |
 | `src/data/projects.js` | The software projects |
 | `public/assets/` | Images, including article covers and case-study screenshots |
+| `public/icon.png`, `public/favicon.ico` | The site's icon |
+| `scripts/postbuild.js` | Runs after the build: renames the pages' files |
 
 ## Add an article
 
