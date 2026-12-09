@@ -16,7 +16,8 @@ export function pageMeta({ title, description, path = "/", noindex = false }) {
     { property: "og:image:height", content: "630" },
     {
       property: "og:image:alt",
-      content: "Taminoturoko Briggs, technical writer for APIs and developer tools",
+      content:
+        "Taminoturoko Briggs, technical writer: API docs that stay accurate with every release",
     },
     { name: "twitter:card", content: "summary_large_image" },
     { tagName: "link", rel: "canonical", href: url },

@@ -18,7 +18,7 @@ export const meta = () =>
   pageMeta({
     title: "Taminoturoko Briggs | Technical writer for APIs and developer tools",
     description:
-      "Taminoturoko Briggs is a technical writer for APIs and developer tools. API references, quickstarts and tutorials, published in LogRocket, CSS-Tricks and SitePoint.",
+      "Taminoturoko Briggs writes API and developer docs, and builds what keeps them accurate: CI checks and tests against the real API.",
     path: "/",
   });
 
