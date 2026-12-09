@@ -23,7 +23,13 @@ function ToolCard({ tool }) {
         )}
       </div>
       <div className="toolCard__body">
-        <span className="toolCard__badge">{tool.badge}</span>
+        {tool.badgeLink ? (
+          <a className="toolCard__badge" href={tool.badgeLink} target="_blank" rel="noreferrer">
+            {tool.badge}
+          </a>
+        ) : (
+          <span className="toolCard__badge">{tool.badge}</span>
+        )}
         <h4>{tool.name}</h4>
         <p>{tool.description}</p>
         <div className="toolCard__links">

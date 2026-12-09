@@ -158,6 +158,10 @@
     color: var(--text-3);
 }
 
+.preview__loadingHint {
+    font-size: 15px;
+}
+
 
 .preview__fallbackImage {
     width: 100%;

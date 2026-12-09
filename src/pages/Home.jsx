@@ -40,7 +40,7 @@ function Home() {
           index="01"
           label="Docs work"
           title="Documentation projects"
-          intro="Docs I wrote and tested myself. Each project links to the docs, so you can read the work, not just a description of it."
+          intro="Each project links to the docs, so you can read the work, not just a description of it."
         />
         <div className="docs__list">
           {homeDocs.map((project) => (

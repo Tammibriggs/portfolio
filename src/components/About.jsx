@@ -5,9 +5,13 @@ const docsToolkit = [
   "OpenAPI",
   "Scalar",
   "Redocly CLI",
+  "Docusaurus",
+  "Doc Detective",
+  "Vale",
   "Markdown",
   "Agent Skills",
   "Git and GitHub",
+  "GitHub Actions",
 ];
 
 const languagesAndFrameworks = [
@@ -35,6 +39,18 @@ function About() {
           and explaining it clearly. Over the past 5+ years, I've worked as both
           a developer and a technical writer. Now I focus on developer docs: API
           references, quickstarts and tutorials.
+        </p>
+        <p>
+          Because I've built APIs myself, I can read the code behind the docs
+          and work the way engineers do. My docs live in Git. Every update goes
+          through a pull request, where CI runs the code samples and checks the
+          API reference, both against the real API. So when the API changes, CI
+          catches a broken code sample or an undocumented field before a
+          developer does.
+        </p>
+        <p>
+          I'm open to full-time technical writer and documentation engineer
+          roles.
         </p>
       </div>
 

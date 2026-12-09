@@ -1,23 +1,31 @@
 import { useEffect, useRef, useState } from "react";
 import "../styles/projectPreview.css";
 
-const LOAD_TIMEOUT_MS = 4000;
+// A site's first load can take several seconds, because the browser has to
+// download its scripts and images; a second load comes from the browser's
+// cache. So the preview never gives up on a slow load. After SLOW_AFTER_MS it
+// says the first load takes longer, and after STALLED_AFTER_MS it also shows
+// the screenshot and a direct link. The iframe keeps loading underneath and
+// replaces either message as soon as it's ready.
+const SLOW_AFTER_MS = 4000;
+const STALLED_AFTER_MS = 15000;
 
 function ProjectPreview({ project, onClose }) {
     const [iframeLoaded, setIframeLoaded] = useState(false);
-    const [iframeFailed, setIframeFailed] = useState(false);
+    // "loading", then "slow", then "stalled", while the iframe hasn't loaded
+    const [wait, setWait] = useState("loading");
     const sheetRef = useRef(null);
     const dragStartY = useRef(null);
     const dragCurrentY = useRef(0);
 
-    // Fallback if the site refuses to render in an iframe (X-Frame-Options / CSP).
-    // onLoad still fires even when blocked, so we can't detect this with total
-    // certainty — treat "no load event within N seconds" as a signal to fail.
     useEffect(() => {
-        const timer = setTimeout(() => {
-            if (!iframeLoaded) setIframeFailed(true);
-        }, LOAD_TIMEOUT_MS);
-        return () => clearTimeout(timer);
+        if (iframeLoaded) return;
+        const slow = setTimeout(() => setWait("slow"), SLOW_AFTER_MS);
+        const stalled = setTimeout(() => setWait("stalled"), STALLED_AFTER_MS);
+        return () => {
+            clearTimeout(slow);
+            clearTimeout(stalled);
+        };
     }, [iframeLoaded]);
 
     // Dismiss on Escape
@@ -89,21 +97,26 @@ function ProjectPreview({ project, onClose }) {
                 </div>
 
                 <div className="preview__frameWrap">
-                    {!iframeFailed && (
-                        <iframe
-                            title={project.name}
-                            src={project.projectLink}
-                            className="preview__iframe"
-                            onLoad={() => setIframeLoaded(true)}
-                            style={{ opacity: iframeLoaded ? 1 : 0 }}
-                        />
+                    <iframe
+                        title={project.name}
+                        src={project.projectLink}
+                        className="preview__iframe"
+                        onLoad={() => setIframeLoaded(true)}
+                        style={{ opacity: iframeLoaded ? 1 : 0 }}
+                    />
+
+                    {!iframeLoaded && wait !== "stalled" && (
+                        <div className="preview__loading" role="status">
+                            <p>Loading preview…</p>
+                            {wait === "slow" && (
+                                <p className="preview__loadingHint">
+                                    This can take a few seconds the first time.
+                                </p>
+                            )}
+                        </div>
                     )}
 
-                    {!iframeLoaded && !iframeFailed && (
-                        <div className="preview__loading">Loading preview…</div>
-                    )}
-
-                    {iframeFailed && (
+                    {!iframeLoaded && wait === "stalled" && (
                         <div className="preview__fallback">
                             {project.image && (
                                 <img
@@ -112,7 +125,10 @@ function ProjectPreview({ project, onClose }) {
                                     className="preview__fallbackImage"
                                 />
                             )}
-                            <p>This project can't be shown here.</p>
+                            <p>
+                                The preview is taking longer than usual. It will
+                                appear here once it loads.
+                            </p>
                             <a
                                 href={project.projectLink}
                                 target="_blank"

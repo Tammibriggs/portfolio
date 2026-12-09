@@ -40,6 +40,58 @@
 // when a project changes.
 export const docsProjects = [
   {
+    id: "weconect",
+    featured: true,
+    name: "weConect API docs",
+    kind: "Practice project",
+    summary:
+      "The API docs for weConect, a small social app of mine: an OpenAPI reference written from real responses, a quickstart and two how-to guides. Every pull request checks them against the API.",
+    // Source: the case study's "The problem"; the readers are from PROCESS.md
+    // in the weConect repo, entry of 2026-11-20, "Who the docs are for"
+    problem:
+      "Developers who automate their own weConect account need a reference that matches what the API returns, and examples that run. The hard part is keeping both accurate as the API changes. A reference written once goes out of date, and a broken example stays broken until a developer runs it.",
+    // Source: PROCESS.md in the weConect repo, Key numbers (189 test cases)
+    // and each entry's "Who did what"
+    work:
+      "I used Claude Code to test the API with 189 cases, write an OpenAPI 3.1 spec from the captured responses, build the docs site, and set up CI that tests the docs on every pull request. I made the decisions, reviewed its work, and checked the docs against the API by hand.",
+    // Source: PROCESS.md in the weConect repo, Key numbers (29 findings, from
+    // TESTING.md; the docs test, npm run test:docs on 2026-12-08: 13 code
+    // blocks, with the 4 setup blocks skipped), and TESTING.md, finding 1 (fixed)
+    result:
+      "Testing found 29 problems in the API, including a search that returned every user's encrypted password, which is now fixed. On every pull request, CI runs 13 code blocks from the quickstart and guides against the API, and all of them pass.",
+    image: "/assets/weconect.webp",
+    imageMobile: "/assets/weconect-mobile.webp",
+    imageAlt:
+      "The Check that your key works step of the weConect quickstart: a curl command that gets the current user, and the JSON response it returns",
+    caption:
+      "The quickstart. On every pull request, CI runs its curl commands against the API and checks the responses.",
+    url: "https://we-conect-docs.netlify.app/",
+    deliverables: [
+      {
+        type: "API reference",
+        description: "10 public endpoints, with response examples from real responses",
+        link: "https://we-conect-docs.netlify.app/reference/weconect-api",
+      },
+      {
+        type: "Quickstart",
+        description: "Run the API, then use curl to check your key, create a post and see it on your timeline. Tested on every pull request",
+        link: "https://we-conect-docs.netlify.app/quickstart",
+      },
+      {
+        type: "How-to guides",
+        description: "Two JavaScript guides, each tested on every pull request",
+        link: "https://we-conect-docs.netlify.app/guides/find-people-and-follow-them",
+      },
+      {
+        type: "Style guide",
+        description: "The docs' writing rules, with Vale checking part of them",
+        link: "https://github.com/Tammibriggs/weconect-docs-lab/blob/main/STYLE_GUIDE.md",
+      },
+    ],
+    tools: ["OpenAPI 3.1", "Docusaurus", "Doc Detective", "Vale", "GitHub Actions"],
+    sourceLink: "https://github.com/Tammibriggs/weconect-docs-lab",
+  },
+  {
     id: "maritime",
     featured: true,
     name: "Maritime API reference",
@@ -50,12 +102,16 @@ export const docsProjects = [
     // (11 of 18 with no response example; errors mentioned only for move,
     // file delete and webhook invoke)
     problem:
-      "Maritime documents its API on one hand-written page. Most endpoints have no response example or schema, and only 3 of the 18 I covered mention any errors. To learn what an endpoint returns or how it fails, a developer has to call it and see.",
+      "In October 2026, Maritime documented its API on one hand-written page. Most endpoints had no response example or schema, and only 3 of the 18 I covered mentioned any errors. To learn what an endpoint returned or how it failed, a developer had to call it and see.",
+    // Source: "How I worked" in src/case-studies/maritime.mdx
     work:
-      "I built an OpenAPI 3.0.3 spec with request and response examples taken from real responses, rendered it with Scalar, and added a three-step quickstart. Each operation has an x-verification block that records what live tests confirmed and what's still unverified.",
-    // Source: GAP_ANALYSIS.md, the contradictions table
+      "I used AI tools to run the live tests and draft an OpenAPI 3.0.3 spec and a three-step quickstart, with examples taken from real responses. I reran about 100 of the tests by hand in Postman and reviewed the docs. Each operation has an x-verification block that records what live tests confirmed and what's still unverified.",
+    // Source: GAP_ANALYSIS.md, the contradictions table: its auth and wake-limit
+    // rows. Its webhook-token and file-example rows are left out, because the
+    // docs had already said tokens weren't required yet and not to hardcode the
+    // volume root.
     result:
-      "Live testing found four places where Maritime's docs are wrong or misleading. For example, the Limits page says a request without an API key returns 401. It returns 403.",
+      "Live testing found two places where Maritime's docs were wrong. For example, the Limits page said a request without an API key returned 401. It returned 403.",
     image: "/assets/maritime-after.webp",
     imageMobile: "/assets/maritime-after-mobile.webp",
     imageAlt:
@@ -96,56 +152,6 @@ export const docsProjects = [
     tools: ["OpenAPI 3.0.3", "Scalar", "Redocly CLI", "Postman", "Python"],
     sourceLink: "https://github.com/Tammibriggs/maritime-unofficial-openapi-spec",
   },
-  {
-    id: "docscout",
-    featured: true,
-    name: "DocScout",
-    kind: "My own tool · Open source",
-    badge: "Winner · Hacktoberfest 2026 Challenge: Best Use of MongoDB Atlas",
-    badgeLink:
-      "https://dev.to/devteam/congrats-to-the-hacktoberfest-open-source-ai-challenge-week-2-side-hustle-winners-2i33",
-    summary:
-      "A tool that finds open-source projects whose API docs have gaps a writer can fix. I built it and wrote its docs: a command-line user guide, a skill for AI agents, and a report comparing the tool with an AI agent.",
-    // Source: the DEV submission post and README
-    problem:
-      "Finding an open-source project to contribute API docs to means hours of checking repos by hand. Does it have an API? Is it maintained? Are the docs really missing? Will they merge a pull request from a stranger?",
-    work:
-      "I wrote a user guide that covers installing, setting up, running and reading the report, with a reference table for the main settings. I also wrote an Agent Skills file so AI agents like Claude Code can follow the same method, and a three-round comparison with the method fixed before each run.",
-    // Source: Tom Johnson's course, "Activity: Find an open-source project"
-    // (idratherbewriting.com/learnapidoc/docapis_find_open_source_project.html, 9 Nov 2026);
-    // docs/comparison/RESULTS.md, rounds 1 and 2
-    result:
-      "Tom Johnson's Documenting APIs course recommends DocScout to readers looking for a project to contribute to. In the comparison, the share of DocScout's gap claims that were right rose from 50% to 81% between rounds 1 and 2, and 3 of its 4 picks were worth acting on.",
-    image: "/assets/docscout.webp",
-    imageMobile: "/assets/docscout-mobile.webp",
-    imageAlt:
-      "The DocScout website: a headline, the four checks every pick passes, and how DocScout works",
-    url: "https://docscout-web.onrender.com/",
-    deliverables: [
-      {
-        type: "User guide",
-        description: "Install, set up, run daily and read the report",
-        link: "https://github.com/Tammibriggs/doc-scout#readme",
-      },
-      {
-        type: "AI agent skill",
-        description: "The same method, written for an AI agent to follow",
-        link: "https://github.com/Tammibriggs/doc-scout/blob/main/skills/find-api-docs-to-contribute/SKILL.md",
-      },
-      {
-        type: "Comparison report",
-        description: "DocScout against an AI agent with the skill, in three rounds",
-        link: "https://github.com/Tammibriggs/doc-scout/blob/main/docs/comparison/RESULTS.md",
-      },
-      {
-        type: "Website",
-        description: "The hosted version, with the latest picks",
-        link: "https://docscout-web.onrender.com/",
-      },
-    ],
-    tools: ["Markdown", "Agent Skills", "Python", "Gemma 4"],
-    sourceLink: "https://github.com/Tammibriggs/doc-scout",
-  },
 ];
 
 // The projects the home page shows: featured ones first, then the rest
@@ -155,8 +161,27 @@ export function getHomeDocsProjects(limit = 2) {
   return [...featured, ...others].slice(0, limit);
 }
 
-// Smaller docs-related work: tools for keeping docs accurate.
+// Smaller docs-related work: tools I built, shown as cards on the home and
+// Docs pages. Fields: name, badge (a label or an award), description, links,
+// and optionally image or video. For an award, set `highlight: true` for the
+// gold border, and `badgeLink` to where the award was announced.
 export const docsTooling = [
+  {
+    name: "DocScout",
+    badge: "Winner · Hacktoberfest 2026 Challenge: Best Use of MongoDB Atlas",
+    badgeLink:
+      "https://dev.to/devteam/congrats-to-the-hacktoberfest-open-source-ai-challenge-week-2-side-hustle-winners-2i33",
+    highlight: true,
+    // Source: Tom Johnson's course, "Activity: Find an open-source project"
+    // (idratherbewriting.com/learnapidoc/docapis_find_open_source_project.html, 9 Nov 2026)
+    description:
+      "Finds open-source projects whose API docs have gaps a writer can fix. Tom Johnson's Documenting APIs course recommends it to readers looking for a project to contribute to.",
+    image: "/assets/docscout.webp",
+    links: [
+      { label: "Visit the website", href: "https://docscout-web.onrender.com/" },
+      { label: "Source on GitHub", href: "https://github.com/Tammibriggs/doc-scout" },
+    ],
+  },
   {
     name: "FluentDocs",
     badge: "Docs-as-code tool",

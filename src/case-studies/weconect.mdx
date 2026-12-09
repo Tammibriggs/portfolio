@@ -1,0 +1,88 @@
+---
+title: weConect API docs
+summary: The API docs for weConect, a small social app of mine, include an OpenAPI reference, a quickstart and two how-to guides, all checked against the API on every pull request. I used Claude Code to build them. I made the decisions, directed and reviewed its work, and checked the docs against the API by hand.
+role: Decisions, review and manual testing, working with Claude Code
+dates: October 2026 – present
+audience: Developers who know how APIs work and want to automate their own weConect account
+docTypes: [API reference, Quickstart, How-to guides, Changelog, Style guide, Test log]
+tools: [OpenAPI 3.1, Redocly CLI, Docusaurus, Doc Detective, Vale, GitHub Actions, Postman, Schemathesis, Claude Code]
+---
+
+## The problem
+
+weConect is a small social app of mine, with accounts, follows, posts and a timeline. I use its API to practice and experiment as I develop my technical writing expertise. Currently, the project covers testing the API, documenting it end to end, and keeping the docs accurate as the API changes.
+
+The docs are for developers who already know how APIs work and want to automate their own weConect account. They need a reference that matches what the API returns, and examples that run.
+
+The hard part is keeping the docs that way as the API changes. A reference written once falls out of date with each new version, and a broken example in a quickstart stays broken until a developer runs it and finds out. So I set out to check the docs against the API itself: write the spec from real responses, run the examples in CI, and fail any pull request where the docs and the API disagree.
+
+## How I worked
+
+Part of what I'm practicing here is an AI-assisted docs workflow: deciding what to hand to Claude Code, reviewing what it makes, and choosing the automated checks in CI. I used Claude Code for the hands-on work: it wrote the test cases and scripts, drafted the spec and the docs pages, and set up CI. I made the decisions, checked the docs against the API by hand, and reviewed its work, often by asking why it had done something a certain way. Those questions caught several of its mistakes, and they taught me to treat what it writes as a draft until I've checked it. If you want the details, the [process log](https://github.com/Tammibriggs/weconect-docs-lab/blob/main/PROCESS.md) in the project's repo records who did what for every step.
+
+### Testing before writing
+
+The spec is written from what the API returns. So testing came first. Claude Code wrote 189 test cases and ran them against the API with an in-memory database, saving every request and response as evidence. Of those, 188 returned the status predicted from reading the code, and the other one confirmed a crash.
+
+I also imported the public spec into Postman, tested the 10 public endpoints from it, and read the docs next to real responses. That's how I found 12 problems in the API and its docs myself. One was an `updatedAt` field that the docs listed for the current user, though the API never returns it there. Another was a `400` the docs didn't mention, for a request body that isn't valid JSON.
+
+### Deciding what to publish
+
+The API has 26 endpoints, but a developer automating their own account calls only 10 of them, and those are what the public reference covers. I chose them, and proposed making register and login internal and adding API keys with read and write scopes, which Claude Code built. (The full spec covers 15.)
+
+I kept the API and its docs in one repo, so one pull request can change the code, the spec and the docs together.
+
+### Checks on every pull request
+
+CI runs four checks on every pull request. A ruleset on `main` makes each one required, so nothing merges while a check fails.
+
+1. **Lint the spec:** Redocly lints the full spec and the public spec, which is built from it, and any error or warning fails the job. Both specs are committed, so when a change to the full spec affects the public one, the pull request has to include the rebuilt public spec. The job also fails if it doesn't, or if the public spec was edited by hand.
+2. **Contract tests:** the test cases run against the API, and their responses are checked against the spec. A response with a field the spec doesn't list fails the check, and so does a documented response or field that no test produces.
+3. **Docs test:** Doc Detective runs the quickstart's curl commands and the guides' JavaScript against the API, and checks what they return.
+4. **Lint the prose:** Vale checks the pages, the spec's descriptions, the README and the changelog against some of Google's style rules and six of weConect's own.
+
+Each check was tested by breaking something on purpose. For the first one, I opened a pull request with an error planted in the spec, and the lint check failed it.
+
+### A style guide
+
+I read mature style guides, then made 14 decisions about how weConect's docs should be written. Claude Code drafted the guide from them. I reviewed it, raised 11 points, and approved the updates. Vale now checks part of it.
+
+## What I wrote
+
+- **API reference:** 10 public endpoints, generated from the OpenAPI 3.1 spec with Docusaurus. Every response example comes from a real response.
+- **Quickstart:** run the API on your computer, then use curl to check that your API key works, create a post, and see it on your timeline.
+- **How-to guides:** "Find people and follow them" and "Show a feed with author names", in JavaScript.
+- **Changelog, style guide and test log:** the changes in each version, the docs' writing rules, and all 29 findings with the test cases that show them.
+
+<Screenshots />
+
+<Deliverables />
+
+## Results
+
+| Check | Result |
+|---|---|
+| Documented responses that a real response shows | 58 of 58 |
+| Documented fields that a real response shows | 221 of 221 |
+| Real responses with a field the spec doesn't list | 0 of 170, from the 15 endpoints in the full spec |
+| Code blocks the docs test runs | 13 of 13 pass, on 3 pages |
+| Vale errors and warnings | 0, down from 64 errors and 10 warnings when the style guide's rules were switched on |
+
+Most of the planted breaks got caught. The docs test caught 5 of 6 (What went wrong explains the one it missed), and the contract job, run in a fresh clone, failed on all 4 of its breaks and passed an unchanged run.
+
+Testing also turned up 29 problems in the API. 5 are fixed, including a search that returned every user's encrypted password. The test log records the rest, and the fixes that would break existing code won't ship until version 2.0.0.
+
+Schemathesis generated 757 test cases and found 1 response the spec didn't document. It's documented now. I kept Schemathesis out of CI. Its other failures are known bugs, such as the documented `500`s, so CI would need an exception for each one, and one new gap didn't justify that.
+
+### What went wrong
+
+- **A check that did less than claimed:** Claude Code said the check that compares responses with the spec catches any field the spec doesn't list. I asked why an unlisted field passed. It turns out JSON Schema allows extra fields unless a schema rules them out, so the check needed a stricter setting. Now a real response with an unlisted field fails the pull request.
+- **A quoting mistake the docs test missed:** to check that the docs test catches mistakes on a page, Claude Code put the JSON body of the quickstart's create-a-post command in single quotes: `-d '{"userId": "$WECONECT_USER_ID", ...}'`. It's an easy mistake, because curl examples often put a JSON body in single quotes. But in a reader's terminal, the shell doesn't replace a variable inside single quotes. The API gets the text `$WECONECT_USER_ID` instead of an ID, and returns `403`. The test passed anyway. Doc Detective itself had replaced `$WECONECT_USER_ID` with the ID before the shell ran the command. The pages now write `${WECONECT_USER_ID}`. The shell reads it the same way, but Doc Detective leaves it alone. So the shell does the replacing, as it does for readers, and the same mistake now fails the test with the same `403`.
+- **One big code block, chosen for the test:** each how-to guide first showed all its code in one block. When I asked why, Claude Code said it had chosen one block because the test could run it as written. Steps are easier to read and follow than one big block of code, so I had Claude Code rewrite each guide in steps, one part of the task per step. The test now adds the steps' blocks to one file, in order, and runs that file.
+
+## What's next
+
+- **AI agents as readers:** have AI coding agents do the same developer tasks from the docs, and check whether their code works before and after changes made for agents, such as `llms.txt` and Markdown versions of the pages.
+- **Docs updates with AI:** for each pull request, find the docs it affects and draft the updates, trying different tools and approaches. I'll review every draft, and the checks above test part of each one.
+- **A sandbox:** the API deployed with sample data, so readers can try calls without running it themselves.
+- **Versions 1.1.0 and 2.0.0:** pagination, a deprecation and the breaking fixes, with versioned docs and a migration guide.

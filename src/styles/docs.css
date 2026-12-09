@@ -415,6 +415,12 @@ a.caseStudy__badge:hover {
   object-fit: cover;
 }
 
+/* When a card crops a screenshot, keep its top left corner, where the logo
+   and headline usually are. */
+.toolCard__media img {
+  object-position: left top;
+}
+
 .toolCard__trophy {
   font-size: 56px;
   line-height: 1;
@@ -431,10 +437,15 @@ a.caseStudy__badge:hover {
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--text-3);
+  text-decoration: none;
 }
 
 .toolCard--highlight .toolCard__badge {
   color: var(--warn);
+}
+
+a.toolCard__badge:hover {
+  text-decoration: underline;
 }
 
 .toolCard h4 {
@@ -509,13 +520,21 @@ a.caseStudy__badge:hover {
   .caseStudy__deliverables ul {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
 
+/* The tool cards sit three in a row once the page column is at its full
+   1000px. Narrower than that, each card has its own row. */
+@media (min-width: 1100px) {
   .tooling__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  /* The text starts right under the image in every card of the row, and the
+     extra height of the shorter cards goes to the text area, so the links
+     line up at the bottom. */
   .toolCard {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
   }
 
   .toolCard__media {
