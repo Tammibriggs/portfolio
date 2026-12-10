@@ -58,9 +58,32 @@ function Home() {
         <DocsTooling />
       </section>
 
-      <section className="section wrapper" id="articles">
+      <section className="section wrapper" id="software">
         <SectionHeader
           index="02"
+          label="Engineering"
+          title="I also build software"
+          intro="A few projects from my work as a developer."
+        />
+        <div className="works__list">
+          {projects.map((project) => (
+            <Work
+              key={project.name}
+              image={project.image}
+              video={project.video}
+              name={project.name}
+              description={project.description}
+              gitHubLink={project.githubLink}
+              projectLink={project.projectLink}
+              techIcons={project.techIcons}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="section wrapper" id="articles">
+        <SectionHeader
+          index="03"
           label="Writing"
           title="Articles and tutorials"
           intro="Tutorials and guides I’ve written for developer publications."
@@ -85,29 +108,6 @@ function Home() {
       </section>
 
       <Experience />
-
-      <section className="section wrapper" id="software">
-        <SectionHeader
-          index="04"
-          label="Engineering"
-          title="I also build software"
-          intro="A few projects from my work as a developer."
-        />
-        <div className="works__list">
-          {projects.map((project) => (
-            <Work
-              key={project.name}
-              image={project.image}
-              video={project.video}
-              name={project.name}
-              description={project.description}
-              gitHubLink={project.githubLink}
-              projectLink={project.projectLink}
-              techIcons={project.techIcons}
-            />
-          ))}
-        </div>
-      </section>
 
       <section className="section wrapper" id="about">
         <SectionHeader index="05" label="About" title="About me" />

@@ -10,8 +10,10 @@ function HomeIntro() {
           <h1>API docs that stay accurate with every release</h1>
           <p className="intro__lead">
             I write API and developer docs, and build what keeps them accurate:
-            CI checks and tests against the real API. I also write technical
-            articles about APIs and developer tools.
+            CI checks and tests against the real API. As a former fullstack
+            developer, I can read and understand source code and write code
+            examples that work. I also write technical articles about APIs and
+            developer tools.
           </p>
           <div className="intro__actions">
             <a href="#docs" className="btn btn--primary">

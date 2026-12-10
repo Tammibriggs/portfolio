@@ -46,7 +46,7 @@ function Experience() {
   return (
     <section className="section wrapper" id="experience">
       <SectionHeader
-        index="03"
+        index="04"
         label="Experience"
         title="Work experience"
         intro="Where I’ve written docs, articles and code."
