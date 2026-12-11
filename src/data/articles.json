@@ -175,20 +175,6 @@
     ]
   },
   {
-    "title": "Refactor a React app with the new Firebase v9.x Web SDK",
-    "link": "https://blog.logrocket.com/refactor-react-app-firebase-v9-web-sdk/",
-    "publishedDate": "2022-11-15",
-    "summary": "The Firebase Web SDK v9.x has introduced breaking changes in methods for managing users and querying databases; refactor your React app to avoid throwing...",
-    "image": "/assets/articles/refactor-react-app-firebase-v9-web-sdk.webp",
-    "tags": [
-      "react",
-      "firebase v9"
-    ],
-    "language": [
-      "javascript"
-    ]
-  },
-  {
     "title": "How to Build a URL Shortener in React with Shrtcode",
     "link": "https://coderpad.io/blog/development/how-to-build-a-url-shortener-in-react-with-shrtcode/",
     "publishedDate": "2022-11-08",
@@ -361,6 +347,20 @@
     "tags": [
       "react",
       "firebase"
+    ],
+    "language": [
+      "javascript"
+    ]
+  },
+  {
+    "title": "Refactor a React app with the new Firebase v9.x Web SDK",
+    "link": "https://blog.logrocket.com/refactor-react-app-firebase-v9-web-sdk/",
+    "publishedDate": "2021-11-15",
+    "summary": "The Firebase Web SDK v9.x has introduced breaking changes in methods for managing users and querying databases; refactor your React app to avoid throwing...",
+    "image": "/assets/articles/refactor-react-app-firebase-v9-web-sdk.webp",
+    "tags": [
+      "react",
+      "firebase v9"
     ],
     "language": [
       "javascript"
