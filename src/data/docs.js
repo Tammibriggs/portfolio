@@ -40,6 +40,52 @@
 // when a project changes.
 export const docsProjects = [
   {
+    id: "typesense",
+    featured: true,
+    name: "Typesense stemming dictionary docs",
+    kind: "Open-source contribution · Merged",
+    summary:
+      "A merged pull request to Typesense's API docs. It documents deleting a stemming dictionary, which the docs left out, and fixes the import's sample response, which showed what a different endpoint returns.",
+    // Source: the pull request's description (typesense-website#535), which
+    // links typesense/typesense#2585
+    problem:
+      "Typesense's stemming page didn't say how to delete a dictionary, although the endpoint had existed since version 29.0. In issue typesense#2585, a maintainer replied that it should be documented. The page's import example also showed the wrong response, and its retrieve example showed none.",
+    // Source: my notes on who did what; the pull request's "How I checked"
+    work:
+      "I used Claude Code to initially test the endpoints, read Typesense's source code and draft the changes. I then ran every stemming dictionary command on the page myself against Typesense 30.2 in Docker, and revised the page's note.",
+    // Source: the pull request, merged on 2026-12-10 by jasonbosco, and his
+    // commits on master that reword it (f4434b6 and 0413a43)
+    result:
+      "Typesense's co-founder merged it on 10 December 2026 and tightened the wording. The 30.2 page now covers deleting a dictionary, and its dictionary examples show the responses the API returns.",
+    image: "/assets/typesense-after.webp",
+    imageMobile: "/assets/typesense-after-mobile.webp",
+    imageAlt:
+      "The Delete a Dictionary section of Typesense's 30.2 stemming page: a curl request that deletes a dictionary, its sample response, and a note about deleting a dictionary that a field still uses",
+    caption:
+      "Typesense's 30.2 stemming page: the Delete a Dictionary section my pull request added.",
+    url: "https://typesense.org/docs/30.2/api/stemming.html#delete-a-dictionary",
+    deliverables: [
+      {
+        type: "Docs page",
+        description: "The 30.2 stemming page, with the new Delete a Dictionary section",
+        link: "https://typesense.org/docs/30.2/api/stemming.html#delete-a-dictionary",
+      },
+      {
+        type: "Pull request",
+        description: "typesense-website#535: what changed and how I checked it",
+        link: "https://github.com/typesense/typesense-website/pull/535",
+      },
+      {
+        type: "Issue",
+        description: "typesense#2585, where a maintainer said deleting a dictionary should be documented",
+        link: "https://github.com/typesense/typesense/issues/2585",
+      },
+    ],
+    tools: ["Markdown", "Docker", "curl"],
+    sourceLink:
+      "https://github.com/typesense/typesense-website/blob/master/docs-site/content/30.2/api/stemming.md",
+  },
+  {
     id: "weconect",
     featured: true,
     name: "weConect API docs",
@@ -93,7 +139,7 @@ export const docsProjects = [
   },
   {
     id: "maritime",
-    featured: true,
+    featured: false,
     name: "Maritime API reference",
     kind: "Independent project · Unofficial",
     summary:
