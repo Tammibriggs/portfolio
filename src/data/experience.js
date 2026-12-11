@@ -1,10 +1,10 @@
 const experience = [
   {
-    role: "Technical Writer",
+    role: "Content Creator",
     company: "Permit.io",
     period: "2025",
     description: [
-      "Took the initiative to expand my role beyond technical writing by building the company's Permit MCP Server driven by a strong interest in AI.",
+      "Took the initiative to expand my role beyond writing by building the company's Permit MCP Server driven by a strong interest in AI.",
       "Authored the official documentation for the MCP server, providing developers with a foundation for AI-powered integrations.",
       "Wrote a technical tutorial showcasing how developers can integrate Permit.io’s Access Request MCP with AI agent frameworks to build secure, human-in-the-loop workflows."
     ],
