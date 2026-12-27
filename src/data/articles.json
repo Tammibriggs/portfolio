@@ -1,5 +1,20 @@
 [
   {
+    "title": "Just 10 LLM calls took nearly half of my AI agent's run time. Two changes saved over 4 hours",
+    "link": "https://dev.to/tammibriggs/just-10-llm-calls-took-nearly-half-of-my-ai-agents-run-time-two-changes-saved-over-4-hours-47p6",
+    "publishedDate": "2026-12-26",
+    "summary": "One run of my AI agent over 23 projects took 6 hours 39 minutes. Its traces in Sentry showed that 10 of its 475 LLM calls took 3.1 hours, nearly half the run's time. Two changes cut the run to 2 hours 32 minutes. Neither touched the model or its prompt.",
+    "image": "/assets/articles/just-10-llm-calls-took-nearly-half-of-my-ai-agents-run-time.webp",
+    "tags": [
+      "ai agents",
+      "tracing",
+      "sentry"
+    ],
+    "language": [
+      "python"
+    ]
+  },
+  {
     "title": "DocScout: find open-source API docs you can contribute to, picked by Gemma",
     "link": "https://dev.to/tammibriggs/docscout-find-open-source-api-docs-you-can-contribute-to-picked-by-gemma-4ne5",
     "publishedDate": "2026-10-18",
