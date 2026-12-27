@@ -27,3 +27,6 @@ yarn-error.log*
 
 # Python cache
 __pycache__/
+
+# Claude Code instructions, kept local
+/CLAUDE.md
