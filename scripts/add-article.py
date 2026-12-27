@@ -25,6 +25,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.parse
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -100,6 +101,13 @@ def clean_title(title, site):
     return title.strip()
 
 
+def full_cover(image_url):
+    """DEV's og:image is a 1200x627 crop of the cover (fit=cover), which cuts off
+    the sides of wider covers. Return the uploaded original instead."""
+    match = re.search(r"/dynamic/image/[^/]+/(https?(?::|%3A).+)$", image_url)
+    return urllib.parse.unquote(match.group(1)) if match else image_url
+
+
 def save_cover(image_url, slug):
     IMAGES.mkdir(parents=True, exist_ok=True)
     tool = shutil.which("magick") or shutil.which("convert")
@@ -139,6 +147,8 @@ def main():
     summary = args.summary or meta(page, "og:description") or meta(page, "description") or ""
     date = args.date or published_date(page)
     image_url = meta(page, "og:image") or meta(page, "twitter:image")
+    if image_url:
+        image_url = full_cover(image_url)
 
     problems = []
     if not title:
